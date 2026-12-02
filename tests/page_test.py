@@ -152,6 +152,23 @@ async def main():
                 check(f'{label}: no page errors', not errs, '; '.join(errs[:3]))
                 await ctx.close()
 
+            # test mode (?test=1): says so, forgets the remembered answer and never stores a new one
+            ctx = await b.new_context(viewport={'width': 390, 'height': 844})
+            await ctx.add_init_script(FAKE.replace("cb({ parameter: {} })", "cb({ parameter: { test: '1' } })") +
+                "\nlocalStorage.setItem('tinystars.xmasEve2026.v1', JSON.stringify({children:['Old Kid'],answer:'half',at:1}));")
+            pg = await ctx.new_page()
+            await pg.goto(URL)
+            await pg.wait_for_timeout(500)
+            check('test mode: banner shown, old answer hidden', await pg.is_visible('.testbar') and not await pg.is_visible('#already'))
+            await pg.fill('#kid0', 'Test Kid')
+            await pg.click('label.choice.yes')
+            await pg.click('#send')
+            await pg.wait_for_selector('#thanks:not([hidden])', timeout=5000)
+            stored = await pg.evaluate("localStorage.getItem('tinystars.xmasEve2026.v1')")
+            sent = await pg.evaluate('window.__calls[0].test')
+            check('test mode: answer marked as test and nothing remembered', sent is True and stored is None)
+            await ctx.close()
+
             # reduced motion and no localStorage (private browsing) still work
             ctx = await b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
             await ctx.add_init_script(FAKE + "\nObject.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });")
