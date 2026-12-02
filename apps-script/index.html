@@ -206,7 +206,8 @@ body.test .testbar{display:block;position:fixed;top:0;left:0;right:0;z-index:5;b
   /* ---------- small helpers ---------- */
   var store = {
     get: function () { try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
-    set: function (v) { try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+    set: function (v) { try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    clear: function () { try { window.localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
   };
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function show(el, text) { el.textContent = text; el.hidden = false; }
@@ -348,7 +349,7 @@ body.test .testbar{display:block;position:fixed;top:0;left:0;right:0;z-index:5;b
     sendWithRetry(form, function () { btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Still sending…'; })
       .then(function (res) {
         var saved = (res && res.children && res.children.length) ? res.children : names;
-        store.set({ children: saved, answer: answer, at: Date.now() });
+        if (!test) store.set({ children: saved, answer: answer, at: Date.now() });
         thank(saved, answer);
       })
       .catch(function (err) {
@@ -410,6 +411,8 @@ body.test .testbar{display:block;position:fixed;top:0;left:0;right:0;z-index:5;b
       google.script.url.getLocation(function (loc) {
         test = !!(loc && loc.parameter && loc.parameter.test);
         document.body.classList.toggle('test', test);
+        // test mode never remembers anything, and forgets a remembered answer on this phone
+        if (test) { store.clear(); $('already').hidden = true; }
       });
     }
   } catch (e) { /* not inside Apps Script */ }
