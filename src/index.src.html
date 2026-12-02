@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Eve at Tiny Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#141226;--bg1:#1E1A38;--ink:#FFFDF9;--mute:rgba(255,253,249,.7);--faint:rgba(255,253,249,.46);
+  --gold:#F5C451;--gold-s:rgba(245,196,81,.14);--berry:#E8467C;--berry-l:#F58BB0;--berry-s:rgba(232,70,124,.16);
+  --card:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);--r:24px}
+*{box-sizing:border-box}
+html{background:#141226}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:radial-gradient(900px 600px at 85% -10%,rgba(232,70,124,.16),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,rgba(245,196,81,.08),transparent 60%),
+  linear-gradient(170deg,var(--bg1) 0%,var(--bg0) 900px) no-repeat,var(--bg0);color:var(--ink);
+  font:16px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+#sky,#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,-20px,0)}50%{transform:translate3d(var(--dx),50vh,0)}to{transform:translate3d(0,105vh,0)}}
+#garland{position:relative;z-index:2;display:block;width:100%;height:64px}
+#garland .b{animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+#ground{position:fixed;left:0;right:0;bottom:0;width:100%;height:120px;z-index:0;pointer-events:none;opacity:.9}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:6px 18px 150px}
+
+.brand{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+.logo{position:relative;flex:none;width:68px;height:68px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo img{width:56px;height:auto}
+.logo .hat{position:absolute;width:44px;left:-10px;top:-22px;transform:rotate(-18deg)}
+.brand b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:14px;color:var(--mute)}
+
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--gold);font-weight:700;font-size:15px}
+.eyebrow svg{width:18px;height:18px;flex:none}
+h1{margin:0;font-size:clamp(32px,8.6vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{margin:12px 0 22px;color:var(--mute);font-size:17px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card+.card{margin-top:16px}
+.notice{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-color:rgba(245,196,81,.35);background:var(--gold-s)}
+.notice svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:1px}
+.notice p{margin:0;font-size:15px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.step+.step,.after-kids{margin-top:24px}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--gold-s);color:var(--gold);font-weight:800;font-size:14px;border:1px solid rgba(245,196,81,.4)}
+.step h2{margin:0;font-size:18px;font-weight:700}
+label.lab{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+
+.kid{display:flex;gap:8px;align-items:center}
+.kid+.kid{margin-top:10px}
+.kid input{flex:1;min-width:0;height:54px;padding:0 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);
+  background:rgba(10,8,24,.45);font-size:17px;outline:none;transition:border-color .15s,box-shadow .15s}
+.kid input::placeholder{color:var(--faint)}
+.kid input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,196,81,.18)}
+.kid input.bad{border-color:var(--berry-l)}
+.rm{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;display:grid;place-items:center}
+.rm svg{width:18px;height:18px}
+.ghost{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;cursor:pointer;
+  border:1.5px dashed rgba(245,196,81,.55);background:transparent;color:var(--gold);font-weight:700;font-size:15px}
+.ghost svg{width:16px;height:16px}
+.ghost:hover,.rm:hover{background:rgba(255,255,255,.08)}
+
+.choices{display:grid;gap:12px}
+.choice{position:relative;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:18px 18px 18px 16px;border-radius:18px;
+  border:1.5px solid rgba(255,255,255,.14);background:rgba(10,8,24,.35);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.choice:active{transform:scale(.99)}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.dot{grid-row:span 2;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-top:2px;display:grid;place-items:center;transition:all .15s}
+.dot svg{width:15px;height:15px;opacity:0;color:#1E1A38}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.yes .badge{background:var(--gold-s);color:var(--gold)}
+.no .badge{background:var(--berry-s);color:var(--berry-l)}
+.txt{font-size:16.5px;line-height:1.45;color:var(--mute)}
+.txt b{color:var(--ink);font-weight:700}
+.choice:hover{border-color:rgba(255,255,255,.28)}
+.yes.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(245,196,81,.05))}
+.yes.on .dot{background:var(--gold);border-color:var(--gold)}
+.no.on{border-color:var(--berry-l);background:linear-gradient(135deg,rgba(232,70,124,.18),rgba(232,70,124,.05))}
+.no.on .dot{background:var(--berry-l);border-color:var(--berry-l)}
+.on .dot svg{opacity:1}
+.choice input:focus-visible+.dot{box-shadow:0 0 0 4px rgba(245,196,81,.3)}
+.choices.bad .choice{border-color:rgba(245,139,176,.6)}
+
+.err{margin:10px 0 0;color:#FFB4CB;font-size:14.5px;font-weight:600}
+.err.big{padding:12px 14px;border-radius:14px;background:var(--berry-s);border:1px solid rgba(232,70,124,.4);color:#FFD3E1}
+.primary{margin-top:26px;width:100%;height:58px;border:0;border-radius:16px;cursor:pointer;background:var(--gold);color:#1E1A38;
+  font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 26px rgba(245,196,81,.28);transition:filter .15s,transform .1s}
+.primary:hover{filter:brightness(1.05)}
+.primary:active{transform:scale(.99)}
+.primary[disabled]{cursor:wait;filter:saturate(.7) brightness(.9)}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(30,26,56,.25);border-top-color:#1E1A38;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fine{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--faint)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+.thanks{text-align:center;padding:30px 22px}
+.thanks .burst{width:84px;height:84px;margin:0 auto 10px;display:block}
+.thanks h2{margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.thanks h2 em{font-style:normal;color:var(--gold)}
+.thanks p{margin:0 auto;max-width:440px;color:var(--mute);font-size:16.5px}
+.sum{margin:18px auto 4px;max-width:440px;text-align:left;border-radius:16px;border:1px solid var(--line);background:rgba(10,8,24,.35);padding:14px 16px}
+.sum div{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.sum div+div{border-top:1px solid var(--line)}
+.sum span{flex:none;width:92px;color:var(--faint);font-size:14px}
+.sum b{font-weight:700}
+
+footer{margin-top:28px;text-align:center;color:var(--faint);font-size:13.5px}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.testbar{display:none}
+body.test .testbar{display:block;position:fixed;top:0;left:0;right:0;z-index:5;background:#4FC3F7;color:#0b2230;text-align:center;font-weight:700;font-size:13px;padding:4px}
+[hidden]{display:none!important}
+@media (min-width:700px){.wrap{padding-top:14px}.card{padding:28px 30px}.brand{margin-bottom:30px}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}#sky i,#garland .b,.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="testbar">Test mode: answers go to a hidden test tab and are not counted</div>
+<div id="sky" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+{{GARLAND}}
+<main class="wrap">
+  <header class="brand">
+    <div class="logo">
+      <img src="{{LOGO}}" alt="Tiny Stars Daycare">
+      <svg class="hat" viewBox="0 0 96 80" aria-hidden="true"><path d="M14 58C22 30 40 12 64 10C76 9 84 18 86 30C80 24 72 24 66 30C58 38 56 48 58 58Z" fill="#D32F2F"/><path d="M40 20C48 14 58 11 64 10C58 16 54 26 52 40Z" fill="#B71C1C" opacity=".55"/><rect x="8" y="54" width="58" height="16" rx="8" fill="#FFFDF9"/><circle cx="86" cy="34" r="9" fill="#FFFDF9"/></svg>
+    </div>
+    <div><b>Tiny Stars Daycare &amp; OSC</b><span>Grande Prairie, Alberta</span></div>
+  </header>
+
+  <section>
+    <p class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".7"/></svg>Christmas Eve · Thursday, December 24</p>
+    <h1>Help us plan <em>Christmas Eve</em></h1>
+    <p class="sub">Please let us know what works for your family on Christmas Eve. It takes less than a minute.</p>
+  </section>
+
+  <div class="card notice" id="already" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+    <p id="alreadyText"></p>
+  </div>
+
+  <form class="card" id="vote" novalidate>
+    <div class="step"><span class="num">1</span><h2>Name of child</h2></div>
+    <label class="lab" for="kid0">Your child's first and last name</label>
+    <div id="kids"></div>
+    <button type="button" class="ghost" id="addKid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add another child</button>
+    <p class="err" id="nameErr" role="alert" hidden></p>
+
+    <div class="step after-kids"><span class="num">2</span><h2>Choose one</h2></div>
+    <div class="choices" id="choices" role="radiogroup" aria-label="Christmas Eve care">
+      <label class="choice yes">
+        <input type="radio" name="answer" value="half">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="badge">Yes</span>
+        <span class="txt"><b>A half day works for our family.</b> We can pick up between 12:00 p.m. and 12:30 p.m.</span>
+      </label>
+      <label class="choice no">
+        <input type="radio" name="answer" value="full">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="badge">No</span>
+        <span class="txt"><b>Our family needs a full day of care</b> on Christmas Eve.</span>
+      </label>
+    </div>
+    <p class="err" id="choiceErr" role="alert" hidden></p>
+
+    <input type="text" class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="primary" id="send">Send my answer</button>
+    <p class="err big" id="sendErr" role="alert" hidden></p>
+    <p class="fine">Your answer goes only to the Tiny Stars team.</p>
+  </form>
+
+  <section class="card thanks" id="thanks" hidden tabindex="-1">
+    <svg class="burst" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="rgba(245,196,81,.14)"/><circle cx="42" cy="42" r="29" fill="#F5C451"/><path d="M29 43l9 9 18-19" fill="none" stroke="#1E1A38" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 10l1.6 4.6L76 16l-4.4 1.4L70 22l-1.6-4.6L64 16l4.4-1.4zM12 62l1.2 3.4 3.4 1.2-3.4 1.2L12 71l-1.2-3.4L7.4 66.6l3.4-1.2z" fill="#F5C451"/></svg>
+    <h2>Thank you<em>!</em></h2>
+    <p>We've got your answer. Merry Christmas from all of us at Tiny Stars.</p>
+    <div class="sum" id="sum"></div>
+    <p class="fine">Changed your mind? Send a new answer for the same child and we'll use the newest one.</p>
+    <button type="button" class="ghost" id="again">Change my answer or add a child</button>
+  </section>
+
+  <footer>Tiny Stars Daycare &amp; OSC · 10629 West Side Drive · <a href="tel:+17802301599">(780) 230-1599</a></footer>
+</main>
+{{GROUND}}
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'tinystars.xmasEve2026.v1';
+  var MAX_KIDS = 8;
+  var CHOICE = {
+    half: 'Yes – a half day. Pick-up between 12:00 p.m. and 12:30 p.m.',
+    full: 'No – our family needs a full day of care.'
+  };
+  var test = false;
+
+  /* ---------- small helpers ---------- */
+  var store = {
+    get: function () { try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
+    set: function (v) { try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    clear: function () { try { window.localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
+  };
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function show(el, text) { el.textContent = text; el.hidden = false; }
+  function hide(el) { el.hidden = true; el.textContent = ''; }
+  function listNames(a) {
+    if (a.length < 2) return a.join('');
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+  function cleanName(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function letters(s) { return (s.match(/[A-Za-zÀ-ɏ]/g) || []).length; }
+
+  /* ---------- night sky and snow ---------- */
+  (function decorate() {
+    var sky = '', snow = '', i, seed = 7;
+    function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+    for (i = 0; i < 46; i++) {
+      sky += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;top:' + (rnd() * 100).toFixed(1) + '%;animation-delay:-' + (rnd() * 4).toFixed(1) + 's;opacity:.' + (2 + Math.floor(rnd() * 6)) + '"></i>';
+    }
+    for (i = 0; i < 34; i++) {
+      var z = 2.5 + rnd() * 4.5, d = 11 + rnd() * 12;
+      snow += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;opacity:' + (0.25 + rnd() * 0.5).toFixed(2) +
+        ';--dx:' + Math.round(rnd() * 70 - 35) + 'px;animation-duration:' + d.toFixed(1) + 's;animation-delay:-' + (rnd() * d).toFixed(1) + 's"></i>';
+    }
+    $('sky').innerHTML = sky;
+    $('snow').innerHTML = snow;
+  })();
+
+  /* ---------- children's names ---------- */
+  var X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function kidInputs() { return Array.prototype.slice.call(document.querySelectorAll('#kids input')); }
+  function addKid(value, focus) {
+    var n = kidInputs().length;
+    if (n >= MAX_KIDS) return;
+    var row = document.createElement('div');
+    row.className = 'kid';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'kid' + n;
+    input.maxLength = 60;
+    input.autocomplete = 'off';
+    input.setAttribute('autocapitalize', 'words');
+    input.setAttribute('enterkeyhint', 'next');
+    input.placeholder = n ? 'Another child, first and last name' : 'e.g. Emma Singh';
+    input.setAttribute('aria-label', n ? 'Name of child ' + (n + 1) : 'Name of child');
+    input.value = value || '';
+    input.addEventListener('input', function () { input.classList.remove('bad'); hide($('nameErr')); });
+    row.appendChild(input);
+    if (n) {
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'rm';
+      rm.setAttribute('aria-label', 'Remove this child');
+      rm.innerHTML = X_ICON;
+      rm.addEventListener('click', function () { row.parentNode.removeChild(row); refreshAdd(); });
+      row.appendChild(rm);
+    }
+    $('kids').appendChild(row);
+    refreshAdd();
+    if (focus) input.focus();
+  }
+  function refreshAdd() { $('addKid').hidden = kidInputs().length >= MAX_KIDS; }
+  $('addKid').addEventListener('click', function () { addKid('', true); });
+
+  /* ---------- Yes / No ---------- */
+  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="answer"]'));
+  function paint() {
+    radios.forEach(function (r) { r.parentNode.classList.toggle('on', r.checked); });
+  }
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () { paint(); $('choices').classList.remove('bad'); hide($('choiceErr')); });
+  });
+  function chosen() {
+    for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value;
+    return '';
+  }
+  function choose(v) { radios.forEach(function (r) { r.checked = r.value === v; }); paint(); }
+
+  /* ---------- talking to Google ---------- */
+  function callServer(form) {
+    return new Promise(function (resolve, reject) {
+      var run = window.google && google.script && google.script.run;
+      if (!run) { reject(new Error('NO_CONNECTION')); return; }
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('TIMEOUT')); } }, 25000);
+      run.withSuccessHandler(function (res) { if (done) return; done = true; clearTimeout(timer); resolve(res); })
+        .withFailureHandler(function (err) { if (done) return; done = true; clearTimeout(timer); reject(err || new Error('FAILED')); })
+        .submitAnswer(form);
+    });
+  }
+  function isFormProblem(err) { return /^(Please choose|Please type)/.test(String((err && err.message) || err || '')); }
+  // Up to 4 tries. Sending the same answer twice is harmless: only the newest answer per child is counted.
+  function sendWithRetry(form, onRetry) {
+    var waits = [0, 1500, 4000, 9000], i = 0;
+    function attempt() {
+      return sleep(waits[i]).then(function () { return callServer(form); }).catch(function (err) {
+        i++;
+        if (isFormProblem(err) || i >= waits.length) throw err;
+        onRetry(i);
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  /* ---------- sending ---------- */
+  var busy = false;
+  $('vote').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    hide($('sendErr'));
+    var inputs = kidInputs(), names = [], seen = {}, bad = null;
+    inputs.forEach(function (inp) {
+      var v = cleanName(inp.value);
+      if (!v) return;
+      if (letters(v) < 2) { inp.classList.add('bad'); bad = bad || inp; return; }
+      var k = v.toLowerCase();
+      if (!seen[k]) { seen[k] = true; names.push(v); }
+    });
+    var answer = chosen(), ok = true;
+    if (!names.length || bad) {
+      ok = false;
+      show($('nameErr'), bad ? 'Please check this name.' : "Please type your child's name.");
+      if (!names.length && inputs[0]) inputs[0].classList.add('bad');
+      (bad || inputs[0]).focus();
+    }
+    if (!answer) {
+      ok = false;
+      $('choices').classList.add('bad');
+      show($('choiceErr'), 'Please choose Yes or No.');
+      if (names.length && !bad) $('choices').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (!ok) return;
+
+    busy = true;
+    var btn = $('send');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Sending…';
+    var form = { children: names, answer: answer, test: test, website: $('website').value };
+    sendWithRetry(form, function () { btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Still sending…'; })
+      .then(function (res) {
+        var saved = (res && res.children && res.children.length) ? res.children : names;
+        if (!test) store.set({ children: saved, answer: answer, at: Date.now() });
+        thank(saved, answer);
+      })
+      .catch(function (err) {
+        var msg = String((err && err.message) || err || '');
+        if (isFormProblem(err)) show($('sendErr'), msg);
+        else if (msg === 'NO_CONNECTION') show($('sendErr'), 'This page has to be opened from its link to send answers.');
+        else show($('sendErr'), "We couldn't send your answer. Please check your internet connection and tap Send my answer again. Everything you typed is still here.");
+      })
+      .then(function () {
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = 'Send my answer';
+      });
+  });
+
+  function row(label, value) {
+    var d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b');
+    s.textContent = label; b.textContent = value;
+    d.appendChild(s); d.appendChild(b);
+    return d;
+  }
+  function thank(names, answer) {
+    var sum = $('sum');
+    sum.innerHTML = '';
+    sum.appendChild(row(names.length > 1 ? 'Children' : 'Child', listNames(names)));
+    sum.appendChild(row('Answer', CHOICE[answer]));
+    $('vote').hidden = true;
+    $('already').hidden = true;
+    $('thanks').hidden = false;
+    window.scrollTo(0, 0);
+    try { $('thanks').focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
+  }
+  $('again').addEventListener('click', function () {
+    var last = store.get();
+    $('thanks').hidden = true;
+    $('vote').hidden = false;
+    if (last) showAlready(last);
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- a family that already answered on this phone ---------- */
+  function showAlready(last) {
+    if (!last || !last.children || !last.children.length || !CHOICE[last.answer]) return;
+    var when = '';
+    try { when = new Date(last.at).toLocaleDateString('en-CA', { month: 'long', day: 'numeric' }); } catch (e) { when = ''; }
+    $('alreadyText').textContent = 'You answered' + (when ? ' on ' + when : '') + ' for ' + listNames(last.children) + ': ' +
+      (last.answer === 'half' ? 'Yes, a half day' : 'No, a full day') + '. To change it, send a new answer below and we will use the newest one.';
+    $('already').hidden = false;
+    $('kids').innerHTML = '';
+    last.children.slice(0, MAX_KIDS).forEach(function (n) { addKid(n, false); });
+    choose(last.answer);
+  }
+
+  /* ---------- start ---------- */
+  addKid('', false);
+  showAlready(store.get());
+  try {
+    if (window.google && google.script && google.script.url) {
+      google.script.url.getLocation(function (loc) {
+        test = !!(loc && loc.parameter && loc.parameter.test);
+        document.body.classList.toggle('test', test);
+        // test mode never remembers anything, and forgets a remembered answer on this phone
+        if (test) { store.clear(); $('already').hidden = true; }
+      });
+    }
+  } catch (e) { /* not inside Apps Script */ }
+  window.__vote = { addKid: addKid, choose: choose };
+})();
+</script>
+</body>
+</html>
